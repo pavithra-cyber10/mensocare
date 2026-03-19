@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — Cramp Crave</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; }
+
+.card {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr;
+  width: 100%; max-width: 900px; min-height: 620px;
+  border-radius: 32px; overflow: hidden;
+  box-shadow: 0 30px 90px rgba(200,16,46,0.18);
+  border: 1.5px solid var(--border);
+  animation: slideUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+  opacity: 0; transform: translateY(24px);
+}
+
+.left-panel {
+  background: linear-gradient(160deg, var(--red-deep) 0%, var(--red) 50%, var(--red-soft) 100%);
+  padding: 3.5rem 3rem;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  position: relative; overflow: hidden;
+}
+.left-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1.5px, transparent 1.5px);
+  background-size: 22px 22px; pointer-events: none;
+}
+.left-logo { width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 2rem; position: relative; z-index: 1; }
+.left-brand { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; color: white; margin-bottom: 0.5rem; position: relative; z-index: 1; }
+.left-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; color: rgba(255,255,255,0.75); margin-bottom: 2.5rem; position: relative; z-index: 1; }
+.left-features { display: flex; flex-direction: column; gap: 1rem; position: relative; z-index: 1; margin-bottom: 2.5rem; }
+.left-feature { display: flex; align-items: center; gap: 12px; font-size: 13px; color: rgba(255,255,255,0.88); font-weight: 500; }
+.left-feature-icon { width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.left-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 13px; color: rgba(255,255,255,0.6); border-left: 2px solid rgba(255,255,255,0.25); padding-left: 14px; line-height: 1.7; position: relative; z-index: 1; }
+
+.right-panel { background: var(--white); padding: 3.5rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+.form-heading { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 500; color: var(--red-deep); margin-bottom: 0.4rem; }
+.form-heading::after { content: ' ✦'; font-size: 16px; color: var(--red-soft); opacity: 0.5; }
+.form-subheading { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--text-soft); margin-bottom: 1.8rem; }
+
+.error-alert { display: flex; align-items: flex-start; gap: 10px; background: var(--red-light); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-bottom: 1.4rem; display: none; }
+.error-alert p { font-size: 13px; color: var(--red-deep); font-weight: 600; }
+
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-size: 10px; font-weight: 700; color: var(--text-soft); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+.field-wrap { position: relative; }
+.field-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; pointer-events: none; }
+.field input { width: 100%; padding: 12px 14px 12px 40px; background: var(--red-pale); border: 1.5px solid rgba(200,16,46,0.12); border-radius: 14px; font-family: 'Nunito', sans-serif; font-size: 14px; color: var(--text-dark); outline: none; transition: var(--ease); }
+.field input::placeholder { color: var(--text-soft); font-weight: 300; }
+.field input:focus { background: var(--white); border-color: var(--red); box-shadow: 0 0 0 4px rgba(200,16,46,0.08); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.submit-btn { width: 100%; padding: 15px; background: linear-gradient(135deg, var(--red-deep) 0%, var(--red-soft) 100%); color: white; border: none; border-radius: 999px; font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; margin-top: 0.5rem; box-shadow: 0 12px 38px rgba(200,16,46,0.38); transition: var(--ease); position: relative; overflow: hidden; }
+.submit-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent); transition: left 0.6s ease; }
+.submit-btn:hover { transform: translateY(-3px); box-shadow: 0 20px 55px rgba(200,16,46,0.52); }
+.submit-btn:hover::before { left: 130%; }
+
+.login-link { text-align: center; margin-top: 1.4rem; font-size: 13px; color: var(--text-soft); }
+.login-link a { color: var(--red); font-weight: 700; text-decoration: none; }
+.login-link a:hover { text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .card { grid-template-columns: 1fr; }
+  .left-panel { min-height: 140px; }
+  .left-features, .left-quote { display: none; }
+  .right-panel { padding: 2rem 1.8rem; }
+  .field-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<div class="card">
+  <div class="left-panel">
+    <div class="left-dots"></div>
+    <div class="left-logo">🌸</div>
+    <div class="left-brand">Cramp Crave</div>
+    <div class="left-tagline">Care Through Nutrition</div>
+    <div class="left-features">
+      <div class="left-feature"><div class="left-feature-icon">🌿</div><span>Curated menstrual wellness packs</span></div>
+      <div class="left-feature"><div class="left-feature-icon">💌</div><span>Personalised to your cycle needs</span></div>
+      <div class="left-feature"><div class="left-feature-icon">🚚</div><span>Free delivery on all orders</span></div>
+      <div class="left-feature"><div class="left-feature-icon">🔒</div><span>Secure & private ordering</span></div>
+    </div>
+    <div class="left-quote">"Nourishing your body is<br>the kindest form of self-care."</div>
+  </div>
+  <div class="right-panel">
+    <div class="form-heading">Create Account</div>
+    <div class="form-subheading">— join the Cramp Crave family</div>
+    <div class="error-alert" id="errorAlert"><span>⚠️</span><p id="errorMsg"></p></div>
+    <form id="signupForm">
+      <div class="field-row">
+        <div class="field">
+          <label>Full Name</label>
+          <div class="field-wrap"><span class="field-icon">👤</span><input type="text" id="sName" placeholder="Your name" required></div>
+        </div>
+        <div class="field">
+          <label>Mobile Number</label>
+          <div class="field-wrap"><span class="field-icon">📱</span><input type="text" id="sPhone" placeholder="10-digit number" required></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Email Address</label>
+        <div class="field-wrap"><span class="field-icon">✉️</span><input type="email" id="sEmail" placeholder="you@example.com" required></div>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="field-wrap"><span class="field-icon">🔒</span><input type="password" id="sPwd" placeholder="Create a strong password" required></div>
+      </div>
+      <button type="submit" class="submit-btn">Create My Account ✦</button>
+    </form>
+    <p class="login-link">Already have an account? <a href="login.html">Sign In</a></p>
+  </div>
+</div>
+
+<script>
+document.getElementById('signupForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name  = document.getElementById('sName').value.trim();
+  const phone = document.getElementById('sPhone').value.trim();
+  const email = document.getElementById('sEmail').value.trim();
+  const pwd   = document.getElementById('sPwd').value;
+
+  const users = JSON.parse(localStorage.getItem('cc_users') || '[]');
+  if (users.find(u => u.name === name)) {
+    showError('An account with that name already exists.');
+    return;
+  }
+  users.push({ name, email, phone, password: pwd });
+  localStorage.setItem('cc_users', JSON.stringify(users));
+  localStorage.setItem('cc_user', JSON.stringify({ name, email }));
+  window.location.href = 'packages.html';
+});
+
+function showError(msg) {
+  const el = document.getElementById('errorAlert');
+  document.getElementById('errorMsg').textContent = msg;
+  el.style.display = 'flex';
+}
+</script>
+</body>
+</html>
